@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🌦️ Weather Now</title>
+    <style>
+        /* Reset default styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Body and background */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #89f7fe, #66a6ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main container */
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        /* Input and button */
+        input[type="text"] {
+            padding: 12px 15px;
+            border-radius: 50px;
+            border: none;
+            width: 70%;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: none;
+            background: #5563de;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3742fa;
+        }
+
+        /* Weather card */
+        .weather-box {
+            background: rgba(255, 255, 255, 0.25);
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            color: #fff;
+        }
+
+        .weather-box h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .weather-box p {
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            input[type="text"] {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌦️ Weather Now</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="city" placeholder="Enter city name" required>
+            <button type="submit">Get Weather</button>
+        </form>
+
+        {% if weather %}
+        <div class="weather-box">
+            <h2>{{ weather.city }}</h2>
+            <p>Temperature: {{ weather.temperature }} °C</p>
+            <p>Wind Speed: {{ weather.windspeed }} m/s</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
